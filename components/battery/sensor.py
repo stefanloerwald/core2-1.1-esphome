@@ -13,6 +13,7 @@ from esphome.const import (
 )
 
 DEPENDENCIES = ["i2c"]
+AUTO_LOAD = ["binary_sensor"]
 
 axp2101_ns = cg.esphome_ns.namespace("battery")
 BatteryComponent = axp2101_ns.class_(
@@ -45,22 +46,22 @@ CONFIG_SCHEMA = (
 )
 
 
-def to_code(config):
+async def to_code(config):
     var = cg.new_Pvariable(config[CONF_ID])
-    yield cg.register_component(var, config)
-    yield i2c.register_i2c_device(var, config)
+    await cg.register_component(var, config)
+    await i2c.register_i2c_device(var, config)
 
     if CONF_BATTERY_VOLTAGE in config:
         conf = config[CONF_BATTERY_VOLTAGE]
-        sens = yield sensor.new_sensor(conf)
+        sens = await sensor.new_sensor(conf)
         cg.add(var.set_batteryvoltage_sensor(sens))
 
     if CONF_BATTERY_LEVEL in config:
         conf = config[CONF_BATTERY_LEVEL]
-        sens = yield sensor.new_sensor(conf)
+        sens = await sensor.new_sensor(conf)
         cg.add(var.set_batterylevel_sensor(sens))
 
     if CONF_BATTERY_CHARGING in config:
         conf = config[CONF_BATTERY_CHARGING]
-        sens = yield binary_sensor.new_binary_sensor(conf)
+        sens = await binary_sensor.new_binary_sensor(conf)
         cg.add(var.set_batterycharging_bsensor(sens))
