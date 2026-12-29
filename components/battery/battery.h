@@ -20,15 +20,15 @@ namespace esphome
             inline void set_batterycharging_bsensor(binary_sensor::BinarySensor *batterycharging_bsensor) { batterycharging_bsensor_ = batterycharging_bsensor; }
 
         protected:
-            sensor::Sensor *batteryvoltage_sensor_;
-            sensor::Sensor *batterylevel_sensor_;
-            binary_sensor::BinarySensor *batterycharging_bsensor_;
+            sensor::Sensor *batteryvoltage_sensor_{nullptr};
+            sensor::Sensor *batterylevel_sensor_{nullptr};
+            binary_sensor::BinarySensor *batterycharging_bsensor_{nullptr};
 
         private:
             inline int readRegister(uint8_t reg)
             {
                 uint8_t val = 0;
-                return read_register(reg, &val, 1) == -1 ? -1 : val;
+                return read_register(reg, &val, 1) != i2c::ERROR_OK ? -1 : val;
             }
             inline bool getRegisterBit(uint8_t registers, uint8_t bit)
             {

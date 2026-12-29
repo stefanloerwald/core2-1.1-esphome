@@ -1,3 +1,4 @@
+import inspect
 import esphome.codegen as cg
 import esphome.config_validation as cv
 from esphome import automation
@@ -5,6 +6,11 @@ from esphome.components import i2c
 from esphome.const import CONF_ID
 
 DEPENDENCIES = ["i2c"]
+_SYNC_KW = (
+    {"synchronous": True}
+    if "synchronous" in inspect.signature(automation.register_action).parameters
+    else {}
+)
 
 axp2101_deep_sleep_ns = cg.esphome_ns.namespace("axp2101_deep_sleep")
 Axp2101DeepSleepComponent = axp2101_deep_sleep_ns.class_(
@@ -22,13 +28,13 @@ SLEEP_ACTION_SCHEMA = cv.Schema(
 )
 
 @automation.register_action(
-    "axp2101_deep_sleep.sleep", SleepAction, SLEEP_ACTION_SCHEMA
+    "axp2101_deep_sleep.sleep", SleepAction, SLEEP_ACTION_SCHEMA, **_SYNC_KW
 )
 async def axp2101_deep_sleep_sleep_to_code(config, action_id, template_arg, args):
     paren = await cg.get_variable(config[CONF_ID])
     return cg.new_Pvariable(action_id, template_arg, paren)
 @automation.register_action(
-    "axp2101_deep_sleep.wake", WakeAction, SLEEP_ACTION_SCHEMA
+    "axp2101_deep_sleep.wake", WakeAction, SLEEP_ACTION_SCHEMA, **_SYNC_KW
 )
 async def axp2101_deep_sleep_wake_to_code(config, action_id, template_arg, args):
     paren = await cg.get_variable(config[CONF_ID])
@@ -43,8 +49,8 @@ CONFIG_SCHEMA = (
     .extend(i2c.i2c_device_schema(0x34))
 )
 
-def to_code(config):
+async def to_code(config):
     cg.add_global(axp2101_deep_sleep_ns.using)
     var = cg.new_Pvariable(config[CONF_ID])
-    yield cg.register_component(var, config)
-    yield i2c.register_i2c_device(var, config)
+    await cg.register_component(var, config)
+    await i2c.register_i2c_device(var, config)

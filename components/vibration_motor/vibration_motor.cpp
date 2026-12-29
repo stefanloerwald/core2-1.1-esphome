@@ -30,20 +30,12 @@ namespace esphome::vibration_motor
             if (is_vibrate_duration)
             {
                 turn_on();
-                #ifdef ARDUINO
-                delay(duration_ms);
-                #else
-                vTaskDelay(pdMS_TO_TICKS(duration_ms));
-                #endif
+                esphome::delay(duration_ms);
                 turn_off();
             }
             else
             {
-                #ifdef ARDUINO
-                delay(duration_ms);
-                #else
-                vTaskDelay(pdMS_TO_TICKS(duration_ms));
-                #endif
+                esphome::delay(duration_ms);
             }
             is_vibrate_duration = !is_vibrate_duration;
         }

@@ -37,7 +37,7 @@ sensor:
     battery_voltage:
       name: "Battery Voltage"
       id: battery_voltage
-      device_class: Voltage
+      device_class: voltage
       unit_of_measurement: "V"
       state_class: measurement
     battery_level:
@@ -170,8 +170,8 @@ lvgl:
             show_snow: true
         - display_backlight.turn_off:
             id: display_backlight_id
-        - deep_sleep.enter:
-            id: deep_sleep_id
         - lcd_power.turn_off:
             id: lcd_power_id
+        - deep_sleep.enter:
+            id: deep_sleep_id
 ```

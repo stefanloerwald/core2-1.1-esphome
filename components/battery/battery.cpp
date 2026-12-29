@@ -50,13 +50,20 @@ namespace esphome::battery
 
     void BatteryComponent::update()
     {
+        float vbat = 0.0f;
+        if (this->batteryvoltage_sensor_ != nullptr || this->batterylevel_sensor_ != nullptr)
+        {
+            vbat = getBattVoltage();
+            ESP_LOGD(TAG, "Got Battery Voltage=%f", vbat);
+        }
+
+        if (this->batteryvoltage_sensor_ != nullptr)
+        {
+            this->batteryvoltage_sensor_->publish_state(vbat / 1000.0f);
+        }
 
         if (this->batterylevel_sensor_ != nullptr)
         {
-            float vbat = getBattVoltage();
-            ESP_LOGD(TAG, "Got Battery Voltage=%f", vbat);
-            this->batteryvoltage_sensor_->publish_state(vbat / 1000.);
-
             // The battery percentage may be inaccurate at first use, the PMU will automatically
             // learn the battery curve and will automatically calibrate the battery percentage
             // after a charge and discharge cycle
@@ -67,13 +74,13 @@ namespace esphome::battery
             }
             else
             {
-                batterylevel = 100.0 * ((vbat - 3.0) / (4.1 - 3.0));
+                batterylevel = 100.0f * ((vbat - 3.0f) / (4.1f - 3.0f));
             }
 
             ESP_LOGD(TAG, "Got Battery Level=%f", batterylevel);
-            if (batterylevel > 100.)
+            if (batterylevel > 100.0f)
             {
-                batterylevel = 100;
+                batterylevel = 100.0f;
             }
             this->batterylevel_sensor_->publish_state(batterylevel);
         }

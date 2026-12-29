@@ -1,3 +1,6 @@
+psram:
+  mode: quad
+  speed: 80MHz
 
 spi:
   clk_pin: GPIO18
@@ -6,18 +9,6 @@ spi:
 
 display:
   - platform: mipi_spi
-    model: ILI9341
+    model: M5CORE2
     id: ${id}
-    cs_pin: GPIO5
-    dc_pin: GPIO15
-    data_rate: 40MHz
-    invert_colors: true
-    pixel_mode: 18bit
-    dimensions:
-      height: 240
-      width: 320
-    transform:
-      swap_xy: false
-      mirror_x: false
-      mirror_y: false
 
