@@ -1,6 +1,6 @@
 psram:
   mode: quad
-  speed: 80MHz
+  speed: 40MHz
 
 spi:
   clk_pin: GPIO18
